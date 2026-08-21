@@ -12,7 +12,6 @@
       background-size: cover;
       font-family: 'Courier New', Courier, monospace;
     }
-    /* نوار سنسورها در بالا */
     .sensor-bar {
       background: rgba(10, 15, 30, 0.4);
       backdrop-filter: blur(5px);
@@ -29,7 +28,6 @@
     }
     .sensor-value { color: #fff; text-shadow: 0 0 5px #fff; }
     
-    /* پنل کنترل مینیمال */
     .glass-panel {
       background: rgba(10, 15, 30, 0.5);
       backdrop-filter: blur(5px);
@@ -46,28 +44,27 @@
       text-transform: lowercase;
     }
     
-    /* چینش دکمه‌ها در کنار هم برای اشغال فضای کمتر */
     .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
     }
-    /* دکمه کولر در یک ردیف کامل */
-    .btn-full { grid-column: span 2; }
     
     .btn {
-      padding: 12px;
-      background: transparent;
-      color: #fff;
-      border: 1px solid;
-      border-radius: 8px;
-      font-size: 15px; font-weight: bold;
+      padding: 12px; background: transparent; color: #fff;
+      border: 1px solid; border-radius: 8px; font-size: 15px; font-weight: bold;
       cursor: pointer; transition: 0.3s;
     }
+    /* استایل‌های اختصاصی رنگ دکمه‌ها */
+    .btn-blue { border-color: #4da6ff; }
+    .btn-blue:active { background: rgba(77,166,255,0.3); box-shadow: 0 0 15px #4da6ff; }
+    
+    .btn-orange { border-color: #ff9900; }
+    .btn-orange:active { background: rgba(255,153,0,0.3); box-shadow: 0 0 15px #ff9900; }
+    
     .btn-cyan { border-color: #0ff; }
     .btn-cyan:active { background: rgba(0,255,255,0.3); box-shadow: 0 0 15px #0ff; }
-    .btn-magenta { border-color: #f0f; }
-    .btn-magenta:active { background: rgba(255,0,255,0.3); box-shadow: 0 0 15px #f0f; }
+    
     .btn-yellow { border-color: #ff0; }
     .btn-yellow:active { background: rgba(255,255,0,0.3); box-shadow: 0 0 15px #ff0; }
   </style>
@@ -83,8 +80,15 @@
     <h2>osi's home</h2>
     
     <div class="btn-grid">
-      <button class="btn btn-magenta btn-full" onclick="sendCommand('ac_on')">⚡ AC POWER</button>
+      <!-- دکمه‌های حالت سرما -->
+      <button class="btn btn-blue" onclick="sendCommand('cold_on')">❄️ COLD ON</button>
+      <button class="btn btn-blue" onclick="sendCommand('cold_off')">❄️ COLD OFF</button>
       
+      <!-- دکمه‌های حالت گرما -->
+      <button class="btn btn-orange" onclick="sendCommand('hot_on')">🔥 HOT ON</button>
+      <button class="btn btn-orange" onclick="sendCommand('hot_off')">🔥 HOT OFF</button>
+      
+      <!-- دکمه‌های رله -->
       <button class="btn btn-cyan" onclick="sendCommand('r1_on')">RELAY 1 ON</button>
       <button class="btn btn-cyan" onclick="sendCommand('r1_off')">RELAY 1 OFF</button>
       
@@ -94,12 +98,10 @@
   </div>
 
   <script>
-    // تابع ارسال دستورات دکمه‌ها
     function sendCommand(cmd) {
       fetch('/' + cmd).catch(e => console.log(e));
     }
 
-    // تابع دریافت اتوماتیک دما و رطوبت هر 5 ثانیه
     function fetchSensors() {
       fetch('/api_sensors')
         .then(response => response.json())
@@ -110,7 +112,6 @@
         .catch(e => console.log("Sensor fetch error"));
     }
     
-    // اجرای اولیه و تنظیم تایمر برای آپدیت اطلاعات
     fetchSensors();
     setInterval(fetchSensors, 5000);
   </script>
